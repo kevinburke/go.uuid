@@ -25,66 +25,66 @@ import (
 	"bytes"
 	"testing"
 
-	. "gopkg.in/check.v1"
+	"gopkg.in/check.v1"
 )
 
 // Hook up gocheck into the "go test" runner.
-func TestUUID(t *testing.T) { TestingT(t) }
+func TestUUID(t *testing.T) { check.TestingT(t) }
 
 type testSuite struct{}
 
-var _ = Suite(&testSuite{})
+var _ = check.Suite(&testSuite{})
 
-func (s *testSuite) TestBytes(c *C) {
+func (s *testSuite) TestBytes(c *check.C) {
 	u := UUID{0x6b, 0xa7, 0xb8, 0x10, 0x9d, 0xad, 0x11, 0xd1, 0x80, 0xb4, 0x00, 0xc0, 0x4f, 0xd4, 0x30, 0xc8}
 
 	bytes1 := []byte{0x6b, 0xa7, 0xb8, 0x10, 0x9d, 0xad, 0x11, 0xd1, 0x80, 0xb4, 0x00, 0xc0, 0x4f, 0xd4, 0x30, 0xc8}
 
-	c.Assert(bytes.Equal(u.Bytes(), bytes1), Equals, true)
+	c.Assert(bytes.Equal(u.Bytes(), bytes1), check.Equals, true)
 }
 
-func (s *testSuite) TestString(c *C) {
-	c.Assert(NamespaceDNS.String(), Equals, "6ba7b810-9dad-11d1-80b4-00c04fd430c8")
+func (s *testSuite) TestString(c *check.C) {
+	c.Assert(NamespaceDNS.String(), check.Equals, "6ba7b810-9dad-11d1-80b4-00c04fd430c8")
 }
 
-func (s *testSuite) TestEqual(c *C) {
-	c.Assert(Equal(NamespaceDNS, NamespaceDNS), Equals, true)
-	c.Assert(Equal(NamespaceDNS, NamespaceURL), Equals, false)
+func (s *testSuite) TestEqual(c *check.C) {
+	c.Assert(Equal(NamespaceDNS, NamespaceDNS), check.Equals, true)
+	c.Assert(Equal(NamespaceDNS, NamespaceURL), check.Equals, false)
 }
 
-func (s *testSuite) TestVersion(c *C) {
+func (s *testSuite) TestVersion(c *check.C) {
 	u := UUID{0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x10, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00}
-	c.Assert(u.Version(), Equals, V1)
+	c.Assert(u.Version(), check.Equals, V1)
 }
 
-func (s *testSuite) TestSetVersion(c *C) {
+func (s *testSuite) TestSetVersion(c *check.C) {
 	u := UUID{}
 	u.SetVersion(4)
-	c.Assert(u.Version(), Equals, V4)
+	c.Assert(u.Version(), check.Equals, V4)
 }
 
-func (s *testSuite) TestVariant(c *C) {
+func (s *testSuite) TestVariant(c *check.C) {
 	u1 := UUID{0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00}
-	c.Assert(u1.Variant(), Equals, VariantNCS)
+	c.Assert(u1.Variant(), check.Equals, VariantNCS)
 
 	u2 := UUID{0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x80, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00}
-	c.Assert(u2.Variant(), Equals, VariantRFC4122)
+	c.Assert(u2.Variant(), check.Equals, VariantRFC4122)
 
 	u3 := UUID{0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xc0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00}
-	c.Assert(u3.Variant(), Equals, VariantMicrosoft)
+	c.Assert(u3.Variant(), check.Equals, VariantMicrosoft)
 
 	u4 := UUID{0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xe0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00}
-	c.Assert(u4.Variant(), Equals, VariantFuture)
+	c.Assert(u4.Variant(), check.Equals, VariantFuture)
 }
 
-func (s *testSuite) TestSetVariant(c *C) {
+func (s *testSuite) TestSetVariant(c *check.C) {
 	u := UUID{}
 	u.SetVariant(VariantNCS)
-	c.Assert(u.Variant(), Equals, VariantNCS)
+	c.Assert(u.Variant(), check.Equals, VariantNCS)
 	u.SetVariant(VariantRFC4122)
-	c.Assert(u.Variant(), Equals, VariantRFC4122)
+	c.Assert(u.Variant(), check.Equals, VariantRFC4122)
 	u.SetVariant(VariantMicrosoft)
-	c.Assert(u.Variant(), Equals, VariantMicrosoft)
+	c.Assert(u.Variant(), check.Equals, VariantMicrosoft)
 	u.SetVariant(VariantFuture)
-	c.Assert(u.Variant(), Equals, VariantFuture)
+	c.Assert(u.Variant(), check.Equals, VariantFuture)
 }

@@ -21,116 +21,114 @@
 
 package uuid
 
-import (
-	. "gopkg.in/check.v1"
-)
+import "gopkg.in/check.v1"
 
 type sqlTestSuite struct{}
 
-var _ = Suite(&sqlTestSuite{})
+var _ = check.Suite(&sqlTestSuite{})
 
-func (s *sqlTestSuite) TestValue(c *C) {
+func (s *sqlTestSuite) TestValue(c *check.C) {
 	u, err := FromString("6ba7b810-9dad-11d1-80b4-00c04fd430c8")
-	c.Assert(err, IsNil)
+	c.Assert(err, check.IsNil)
 
 	val, err := u.Value()
-	c.Assert(err, IsNil)
-	c.Assert(val, Equals, u.String())
+	c.Assert(err, check.IsNil)
+	c.Assert(val, check.Equals, u.String())
 }
 
-func (s *sqlTestSuite) TestValueNil(c *C) {
+func (s *sqlTestSuite) TestValueNil(c *check.C) {
 	u := UUID{}
 
 	val, err := u.Value()
-	c.Assert(err, IsNil)
-	c.Assert(val, Equals, Nil.String())
+	c.Assert(err, check.IsNil)
+	c.Assert(val, check.Equals, Nil.String())
 }
 
-func (s *sqlTestSuite) TestNullUUIDValueNil(c *C) {
+func (s *sqlTestSuite) TestNullUUIDValueNil(c *check.C) {
 	u := NullUUID{}
 
 	val, err := u.Value()
-	c.Assert(err, IsNil)
-	c.Assert(val, IsNil)
+	c.Assert(err, check.IsNil)
+	c.Assert(val, check.IsNil)
 }
 
-func (s *sqlTestSuite) TestScanBinary(c *C) {
+func (s *sqlTestSuite) TestScanBinary(c *check.C) {
 	u := UUID{0x6b, 0xa7, 0xb8, 0x10, 0x9d, 0xad, 0x11, 0xd1, 0x80, 0xb4, 0x00, 0xc0, 0x4f, 0xd4, 0x30, 0xc8}
 	b1 := []byte{0x6b, 0xa7, 0xb8, 0x10, 0x9d, 0xad, 0x11, 0xd1, 0x80, 0xb4, 0x00, 0xc0, 0x4f, 0xd4, 0x30, 0xc8}
 
 	u1 := UUID{}
 	err := u1.Scan(b1)
-	c.Assert(err, IsNil)
-	c.Assert(u, Equals, u1)
+	c.Assert(err, check.IsNil)
+	c.Assert(u, check.Equals, u1)
 
 	b2 := []byte{}
 	u2 := UUID{}
 
 	err = u2.Scan(b2)
-	c.Assert(err, NotNil)
+	c.Assert(err, check.NotNil)
 }
 
-func (s *sqlTestSuite) TestScanString(c *C) {
+func (s *sqlTestSuite) TestScanString(c *check.C) {
 	u := UUID{0x6b, 0xa7, 0xb8, 0x10, 0x9d, 0xad, 0x11, 0xd1, 0x80, 0xb4, 0x00, 0xc0, 0x4f, 0xd4, 0x30, 0xc8}
 	s1 := "6ba7b810-9dad-11d1-80b4-00c04fd430c8"
 
 	u1 := UUID{}
 	err := u1.Scan(s1)
-	c.Assert(err, IsNil)
-	c.Assert(u, Equals, u1)
+	c.Assert(err, check.IsNil)
+	c.Assert(u, check.Equals, u1)
 
 	s2 := ""
 	u2 := UUID{}
 
 	err = u2.Scan(s2)
-	c.Assert(err, NotNil)
+	c.Assert(err, check.NotNil)
 }
 
-func (s *sqlTestSuite) TestScanText(c *C) {
+func (s *sqlTestSuite) TestScanText(c *check.C) {
 	u := UUID{0x6b, 0xa7, 0xb8, 0x10, 0x9d, 0xad, 0x11, 0xd1, 0x80, 0xb4, 0x00, 0xc0, 0x4f, 0xd4, 0x30, 0xc8}
 	b1 := []byte("6ba7b810-9dad-11d1-80b4-00c04fd430c8")
 
 	u1 := UUID{}
 	err := u1.Scan(b1)
-	c.Assert(err, IsNil)
-	c.Assert(u, Equals, u1)
+	c.Assert(err, check.IsNil)
+	c.Assert(u, check.Equals, u1)
 
 	b2 := []byte("")
 	u2 := UUID{}
 	err = u2.Scan(b2)
-	c.Assert(err, NotNil)
+	c.Assert(err, check.NotNil)
 }
 
-func (s *sqlTestSuite) TestScanUnsupported(c *C) {
+func (s *sqlTestSuite) TestScanUnsupported(c *check.C) {
 	u := UUID{}
 
 	err := u.Scan(true)
-	c.Assert(err, NotNil)
+	c.Assert(err, check.NotNil)
 }
 
-func (s *sqlTestSuite) TestScanNil(c *C) {
+func (s *sqlTestSuite) TestScanNil(c *check.C) {
 	u := UUID{0x6b, 0xa7, 0xb8, 0x10, 0x9d, 0xad, 0x11, 0xd1, 0x80, 0xb4, 0x00, 0xc0, 0x4f, 0xd4, 0x30, 0xc8}
 
 	err := u.Scan(nil)
-	c.Assert(err, NotNil)
+	c.Assert(err, check.NotNil)
 }
 
-func (s *sqlTestSuite) TestNullUUIDScanValid(c *C) {
+func (s *sqlTestSuite) TestNullUUIDScanValid(c *check.C) {
 	u := UUID{0x6b, 0xa7, 0xb8, 0x10, 0x9d, 0xad, 0x11, 0xd1, 0x80, 0xb4, 0x00, 0xc0, 0x4f, 0xd4, 0x30, 0xc8}
 	s1 := "6ba7b810-9dad-11d1-80b4-00c04fd430c8"
 
 	u1 := NullUUID{}
 	err := u1.Scan(s1)
-	c.Assert(err, IsNil)
-	c.Assert(u1.Valid, Equals, true)
-	c.Assert(u1.UUID, Equals, u)
+	c.Assert(err, check.IsNil)
+	c.Assert(u1.Valid, check.Equals, true)
+	c.Assert(u1.UUID, check.Equals, u)
 }
 
-func (s *sqlTestSuite) TestNullUUIDScanNil(c *C) {
+func (s *sqlTestSuite) TestNullUUIDScanNil(c *check.C) {
 	u := NullUUID{UUID{0x6b, 0xa7, 0xb8, 0x10, 0x9d, 0xad, 0x11, 0xd1, 0x80, 0xb4, 0x00, 0xc0, 0x4f, 0xd4, 0x30, 0xc8}, true}
 
 	err := u.Scan(nil)
-	c.Assert(err, IsNil)
-	c.Assert(u.Valid, Equals, false)
-	c.Assert(u.UUID, Equals, Nil)
+	c.Assert(err, check.IsNil)
+	c.Assert(u.Valid, check.Equals, false)
+	c.Assert(u.UUID, check.Equals, Nil)
 }
